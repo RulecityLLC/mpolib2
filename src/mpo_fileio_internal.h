@@ -9,7 +9,8 @@
 #include <mpolib/mpo_deleter.h>
 
 #include <string>
-using namespace std;
+using std::string;
+using std::wstring;
 
 #ifdef WIN32
 #include <winsock2.h>

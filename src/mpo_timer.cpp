@@ -26,10 +26,7 @@
 //   give me full ownership of those changes.
 
 #ifdef WIN32
-// first, so that <windows.h> comes before any header's "using namespace std" (rpcndr.h's byte would clash with
-// std::byte), with <winsock2.h> before it
-#include <winsock2.h>
-#include <windows.h>
+#include <windows.h>	// for QueryPerformanceCounter, Sleep and GetSystemTime; mpolib's headers don't include it
 #endif
 #include <mpolib/mpo_timer.h>
 #include <mpolib/mpo_numstr.h>

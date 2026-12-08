@@ -45,7 +45,7 @@ typedef int socklen_t; // winsock has no socklen_t
 #endif
 
 #include <string>
-using namespace std;
+using std::string;
 
 enum net_result
 {

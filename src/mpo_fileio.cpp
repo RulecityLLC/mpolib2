@@ -32,12 +32,6 @@
 // Main purpose: to support files larger than 4 gigs
 // Secondary purpose: to not rely on MSCVRT dll in windows
 
-#ifdef WIN32
-// first, so that <windows.h> comes before any header's "using namespace std" (rpcndr.h's byte would clash with
-// std::byte), with <winsock2.h> before it
-#include <winsock2.h>
-#include <windows.h>
-#endif
 #include <mpolib/mpo_fileio.h>
 #include <mpolib/mpo_misc.h>	// for string conversions
 #include "mpo_fileio_internal.h"
@@ -62,6 +56,8 @@ static_assert((MPO_SEEK_SET == FILE_BEGIN) && (MPO_SEEK_CUR == FILE_CURRENT) && 
 #endif
 
 #endif
+
+using std::runtime_error;
 
 bool mpo_file_exists(const char *filename)
 {

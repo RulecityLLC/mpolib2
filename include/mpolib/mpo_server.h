@@ -35,7 +35,6 @@
 #include "mpo_net.h"
 #include "mpo_socket_presenter.h"
 
-using namespace std;
 
 class IMpoServer
 {

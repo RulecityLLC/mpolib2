@@ -8,7 +8,7 @@
 #include <mpolib/mpo_stream.h>
 #include <string>
 
-using namespace std;
+using std::string;
 
 class MpoMemStream : public IBlockingStream, public MpoDeleter
 {

@@ -6,7 +6,9 @@
 #include "mpo_net.h"
 #include "mpo_deleter.h"
 #include "mpo_stream.h"
-using namespace std;
+using std::list;
+using std::map;
+using std::string;
 
 typedef map<string,string> MapNameValue;
 

@@ -1,9 +1,3 @@
-#ifdef WIN32
-// first, so that <windows.h> comes before any header's "using namespace std" (rpcndr.h's byte would clash with
-// std::byte), with <winsock2.h> before it
-#include <winsock2.h>
-#include <windows.h>
-#endif
 #include <mpolib/mpo_httpd.h>
 #include <mpolib/mpo_timer.h>
 #include <mpolib/mpo_misc.h>
@@ -11,6 +5,8 @@
 #include "mpo_httpd_internal.h"
 #include <string.h>	// for memcpy
 #include <stdexcept>	// for runtime_error
+
+using std::runtime_error;
 
 IMpoHttpdSPtr MpoHttpdFactory::CreateInstance(INonblockingStream *pStream)
 {

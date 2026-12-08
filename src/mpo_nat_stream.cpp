@@ -2,6 +2,8 @@
 #include <stdexcept>
 #include <assert.h>
 
+using std::runtime_error;
+
 IMpoNatStreamClientSPtr MpoNatStreamClient::GetInstance(IMpoUdpFactory *pUdpFactory, IMpoTimer *pTimer, string strRendezvousHost, unsigned int uRendezvousPort, unsigned int uSrcPort)
 {
 	IMpoNatStreamClientSPtr res;

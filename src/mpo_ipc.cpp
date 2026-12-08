@@ -13,6 +13,8 @@
 #include <sys/un.h>
 #endif // not WIN32
 
+using std::runtime_error;
+
 #define UNIX_USE_PIPES
 
 void MpoPipeFactory::Create(IMpoPipeSPtr &pipe0, IMpoPipeSPtr &pipe1)

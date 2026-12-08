@@ -6,7 +6,7 @@
 #include <string>
 #include "mpo_deleter.h"
 
-using namespace std;
+using std::string;
 
 class mpo_socket_presenter;
 

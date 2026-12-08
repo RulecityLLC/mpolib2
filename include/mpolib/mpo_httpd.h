@@ -4,7 +4,8 @@
 #include "mpo_stream.h"
 #include <string>
 #include <map>
-using namespace std;
+using std::map;
+using std::string;
 
 typedef map<string,string> MapNameValue;
 

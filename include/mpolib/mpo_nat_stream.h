@@ -5,13 +5,14 @@
 #pragma warning (disable:4251)	// disable the warning about DLL interface
 #endif
 
-#include "mpo_udp.h"	// before mpo_stream.h, which has "using namespace std" (see mpo_types.h)
 #include "mpo_timer.h"
 #include "mpo_stream.h"
 #include "mpo_deleter.h"
+#include "mpo_udp.h"
 #include <map>
 
-using namespace std;
+using std::map;
+using std::string;
 
 class nat_connection_t
 {

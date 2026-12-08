@@ -25,12 +25,6 @@
 //   the only way I can accept other people's changes to my code is if they
 //   give me full ownership of those changes.
 
-#ifdef WIN32
-// first, so that <windows.h> comes before any header's "using namespace std" (rpcndr.h's byte would clash with
-// std::byte), with <winsock2.h> before it
-#include <winsock2.h>
-#include <windows.h>
-#endif
 #include <string.h>
 #include <mpolib/mpo_misc.h>
 #include "mpo_misc_internal.h"
@@ -39,6 +33,7 @@
 #include <mpolib/mpo_numstr.h>
 #include <mpolib/mpo_fileio.h>
 #include <stdexcept>
+#include <algorithm>
 #include "mpo_fileio_internal.h"
 
 #ifdef WIN32
@@ -580,7 +575,7 @@ string mpom::get_first_line(string &strBuf)
 	size_t stCR = strBuf.find(13);
 
 	// find the first CR/LF character
-	size_t stIdx = min(stLF, stCR);
+	size_t stIdx = (std::min)(stLF, stCR);	// in parentheses, so that <windows.h>'s min macro doesn't replace it
 
 	// if there is a CR or LF in strBuf
 	if (stIdx != string::npos)

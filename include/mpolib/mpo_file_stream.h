@@ -2,6 +2,9 @@
 #define MPO_FILE_STREAM_H
 
 #include "mpo_stream.h"
+#include <string>
+
+using std::wstring;
 
 class IMpoFileStream : public IBlockingStream
 {

@@ -8,7 +8,10 @@
 
 #include <list>
 #include <string>
-using namespace std;
+using std::basic_string;
+using std::list;
+using std::string;
+using std::wstring;
 
 // The purpose of this interface is so we can mock out MpoProcess
 

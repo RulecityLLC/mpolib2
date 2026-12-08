@@ -1,14 +1,10 @@
-#ifdef WIN32
-// first, so that <windows.h> comes before any header's "using namespace std" (rpcndr.h's byte would clash with
-// std::byte), with <winsock2.h> before it
-#include <winsock2.h>
-#include <windows.h>
-#endif
 #include <mpolib/mpo_file_stream.h>
 #include <mpolib/mpo_misc.h>
 #include "mpo_file_stream_internal.h"
 #include "mpo_fileio_internal.h"
 #include <stdexcept>
+
+using std::runtime_error;
 
 blocking_sharedptr MpoFileStreamFactory::CreateInstance(const char *filename, open_type flags)
 {

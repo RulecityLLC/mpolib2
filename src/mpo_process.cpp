@@ -16,6 +16,8 @@
 
 #endif //not windows
 
+using std::runtime_error;
+
 MpoProcessSPtr MpoProcess::GetInstance()
 {
 	MpoProcessSPtr pRes;

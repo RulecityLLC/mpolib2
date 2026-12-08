@@ -13,7 +13,7 @@
 
 // to keep track of blob Table Of Contents
 #include <vector>
-using namespace std;
+using std::vector;
 
 struct ContainerHeader
 {

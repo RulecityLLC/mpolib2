@@ -4,8 +4,6 @@
 #include "mpo_stream.h"
 #include <string>
 
-using namespace std;
-
 class EXPORT_ME MpoMemStreamFactory
 {
 public:

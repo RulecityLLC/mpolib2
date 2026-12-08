@@ -3,6 +3,8 @@
 #include <string.h>	// for memset
 #include <stdexcept>
 
+using std::runtime_error;
+
 MpoUdpSenderSPtr MpoUdpSender::GetInstance(unsigned int uPort, const string &strPeerIP, bool bBroadcast)
 {
 	MpoUdpSenderSPtr pRes;
