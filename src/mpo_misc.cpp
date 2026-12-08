@@ -873,7 +873,8 @@ mpo_buf::~mpo_buf()
 }
 
 // copy constructor
-mpo_buf::mpo_buf(const mpo_buf &src)
+// (m_ptr must start out NULL because copy() calls dealloc(), which would otherwise delete an uninitialized pointer)
+mpo_buf::mpo_buf(const mpo_buf &src) : m_ptr(NULL), m_uSize(0)
 {
 	copy(src.m_ptr, src.m_uSize);
 }

@@ -496,6 +496,10 @@ TEST_CASE(mpobuf)
 
 	buf1 = s;	// make buf1 != buf2
 	TEST_CHECK(buf1 != buf2);
+
+	// copy constructor (used to delete the new buffer's uninitialized pointer)
+	mpo_buf buf3(buf2);
+	TEST_CHECK(buf3 == buf2);
 }
 
 TEST_CASE(filepath)
