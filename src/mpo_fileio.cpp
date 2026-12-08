@@ -32,10 +32,22 @@
 // Main purpose: to support files larger than 4 gigs
 // Secondary purpose: to not rely on MSCVRT dll in windows
 
+#ifdef WIN32
+// first, so that <windows.h> comes before any header's "using namespace std" (rpcndr.h's byte would clash with
+// std::byte), with <winsock2.h> before it
+#include <winsock2.h>
+#include <windows.h>
+#endif
 #include <mpolib/mpo_fileio.h>
 #include <mpolib/mpo_misc.h>	// for string conversions
 #include "mpo_fileio_internal.h"
 #include <stdexcept>
+
+#ifdef WIN32
+// mpo_seek hands a seek_type straight to SetFilePointer
+static_assert((MPO_SEEK_SET == FILE_BEGIN) && (MPO_SEEK_CUR == FILE_CURRENT) && (MPO_SEEK_END == FILE_END),
+	"seek_type's values must be SetFilePointer's move methods");
+#endif
 
 #ifndef WIN32
 #include <stdlib.h>	// for malloc

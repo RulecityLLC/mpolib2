@@ -1,6 +1,12 @@
 // test_wide_helper.cpp : Defines the entry point for the console application.
 //
 
+#ifdef WIN32
+// first, so that <windows.h> comes before any header's "using namespace std" (rpcndr.h's byte would clash with
+// std::byte), with <winsock2.h> before it
+#include <winsock2.h>
+#include <windows.h>
+#endif
 #include "stdafx.h"
 #include <mpolib/mpo_fileio.h>
 #include <mpolib/mpo_misc.h>

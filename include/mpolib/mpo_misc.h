@@ -263,7 +263,7 @@ enum waitr
 };
 
 #ifdef WIN32
-typedef HANDLE MPO_PID;
+typedef void *MPO_PID;	// a HANDLE, which is a void * (spelled out, so that this header needn't include <windows.h>)
 #else
 typedef pid_t MPO_PID;
 #endif

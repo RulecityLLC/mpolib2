@@ -2,8 +2,8 @@
 #define MPO_NET_STREAM_H
 
 #include "mpo_dll.h"
+#include "mpo_net.h"	// before mpo_stream.h, which has "using namespace std" (see mpo_types.h)
 #include "mpo_stream.h"
-#include "mpo_net.h"
 #include "mpo_socket_presenter.h"
 
 class MpoNetStream : public INonblockingStream, public MpoDeleter
