@@ -218,6 +218,16 @@ string MpoTimerUtil::SToStr(unsigned int uS)
 
 //////////
 
+IMpoTimerSPtr MpoTimerFactory::CreateInstance()
+{
+	return MpoTimer::CreateInstance();
+}
+
+IMpoTimerSPtr MpoTimer::CreateInstance()
+{
+	return IMpoTimerSPtr(new MpoTimer(), MpoTimer::deleter());
+}
+
 unsigned int MpoTimer::GetCurValMs()
 {
 	return MpoTimerUtil::RefreshTimer();

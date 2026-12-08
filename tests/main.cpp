@@ -434,6 +434,17 @@ TEST_CASE(time_conversion)
 	TEST_CHECK((MpoTimerUtil::SToStr(6534000) == "75 days, 15 hours"));
 }
 
+TEST_CASE(timer_factory)
+{
+	IMpoTimerSPtr pTimer = MpoTimerFactory::CreateInstance();
+	TEST_REQUIRE(pTimer.get() != nullptr);
+
+	unsigned int uStart = pTimer->GetCurValMs();
+	MpoTimerUtil::MakeDelay(20);
+	unsigned int uElapsed = pTimer->GetElapsedMs(uStart);
+	TEST_CHECK((uElapsed >= 15) && (uElapsed < 5000));
+}
+
 #ifdef HAVE_ZLIB_H
 
 TEST_CASE(unzip)

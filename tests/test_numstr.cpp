@@ -42,6 +42,11 @@ TEST_CASE(numstr)
     TEST_CHECK((numstr::ToStr((MPO_INT64) 0xFFFFFFFFFFFFFFFF, 16) == "-1"));
     TEST_CHECK((numstr::ToStr((MPO_UINT64) 0x8000000000000000, 16) == "8000000000000000"));
 
+	// unsigned 64-bit numbers can have 20 digits
+    TEST_CHECK((numstr::ToStr((MPO_UINT64) 0xFFFFFFFFFFFFFFFF) == "18446744073709551615"));
+    TEST_CHECK((numstr::ToStr((MPO_UINT64) 10000000000000000000ULL) == "10000000000000000000"));
+    TEST_CHECK((numstr::ToStr((MPO_UINT64) 7, 10, 20) == "00000000000000000007"));
+
 	// strings to ints
     TEST_CHECK((numstr::ToUint32("235") == 235));
     TEST_CHECK((numstr::ToUint32("blah...4756**") == 4756));

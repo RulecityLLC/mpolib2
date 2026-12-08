@@ -251,7 +251,7 @@ void numstr::ToStr(string *pStr, MPO_INT64 i, int base, unsigned int min_digits)
 template <class T> static void UToStr(string *pStrDst, T u, int base = 10, unsigned int min_digits = 0)
 {
 	const char *DIGITS = "0123456789ABCDEF";
-	char res[20];	// max 64-bit number is 19 digits, plus 1 char for null terminator
+	char res[21];	// max unsigned 64-bit number is 20 digits, plus 1 char for null terminator
 	int idx = sizeof(res)-1;	// start at the end of the array because we have to work backward
 	int min_idx = idx - min_digits;
 
